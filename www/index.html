@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Калькулятор — Альмир Гайнетдинов</title>
+<style>
+  body {
+    margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center;
+    background: radial-gradient(circle at top, #1e429f, #090d16);
+    font-family: 'Segoe UI', Tahoma, sans-serif; color: #fff;
+  }
+  .card {
+    background: #131c31; border: 3px solid #f7d51d; border-radius: 16px;
+    padding: 20px; width: 340px; box-shadow: 0 0 25px rgba(247, 213, 29, 0.35);
+  }
+  .profile {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255, 255, 255, 0.06); border-left: 4px solid #ef233c;
+    padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 12px; line-height: 1.4;
+  }
+  .avatar {
+    width: 60px; height: 60px; border-radius: 10px; object-fit: cover;
+    border: 2px solid #f7d51d; background: #2b8a3e; flex-shrink: 0;
+  }
+  .profile b { color: #f7d51d; font-size: 13px; text-transform: uppercase; }
+  .badge { background: #ef233c; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+  #display {
+    width: 100%; height: 55px; background: #090d16; border: 2px solid #2b3a55;
+    border-radius: 10px; color: #f7d51d; font-size: 28px; text-align: right;
+    padding: 0 12px; box-sizing: border-box; margin-bottom: 12px; font-weight: bold;
+  }
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  button {
+    padding: 15px; font-size: 18px; font-weight: bold; border: none;
+    border-radius: 10px; cursor: pointer; background: #1e2d4a; color: #fff;
+    transition: 0.1s; border-bottom: 3px solid #0f172a;
+  }
+  button:active { transform: translateY(2px); border-bottom: 1px solid #0f172a; }
+  .op { background: #3a86ff; }
+  .eq { background: #f7d51d; color: #000; grid-column: span 2; border-bottom-color: #b59800; }
+  .clr { background: #ef233c; grid-column: span 2; border-bottom-color: #9b0014; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="profile">
+    <img class="avatar" src="https://fortnite-api.com" alt="Добытчица">
+    <div>
+      <b>Гайнетдинов Альмир Ильнурович</b><br>
+      Класс: 9Б | ДР: Апрель 2011<br>
+      Скин: <span class="badge">ДОБЫТЧИЦА</span><br>
+      Дуо: Азат Хайдаров
+    </div>
+  </div>
+
+  <input type="text" id="display" readonly placeholder="0">
+
+  <div class="keys">
+    <button class="clr" onclick="d.value=''">C</button>
+    <button class="op" onclick="d.value+='/'">÷</button>
+    <button class="op" onclick="d.value+='*'">×</button>
+
+    <button onclick="d.value+='7'">7</button>
+    <button onclick="d.value+='8'">8</button>
+    <button onclick="d.value+='9'">9</button>
+    <button class="op" onclick="d.value+='-'">−</button>
+
+    <button onclick="d.value+='4'">4</button>
+    <button onclick="d.value+='5'">5</button>
+    <button onclick="d.value+='6'">6</button>
+    <button class="op" onclick="d.value+='+'">+</button>
+
+    <button onclick="d.value+='1'">1</button>
+    <button onclick="d.value+='2'">2</button>
+    <button onclick="d.value+='3'">3</button>
+    <button onclick="d.value+='.'">.</button>
+
+    <button onclick="d.value+='0'">0</button>
+    <button onclick="d.value=d.value.slice(0,-1)">⌫</button>
+    <button class="eq" onclick="calc()">=</button>
+  </div>
+</div>
+
+<script>
+  const d = document.getElementById('display');
+  function calc() {
+    try { d.value = eval(d.value) || ''; } 
+    catch { d.value = 'Ошибка'; }
+  }
+</script>
+
+</body>
+</html>
